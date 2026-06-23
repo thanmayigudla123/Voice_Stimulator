@@ -1,0 +1,182 @@
+/* Fullscreen Cinematic App Container */
+.fullscreen-app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: #02040b; /* Deep pitch black/blue classical canvas */
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Dynamic Ambient backdrop glow pulsing with volume */
+.ambient-bg-glow {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.14) 0%, rgba(0, 114, 255, 0.04) 40%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.08s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Minimal top header HUD */
+.minimal-header {
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  pointer-events: none;
+  margin-top: 1rem;
+}
+
+.spaced-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.62em;
+  color: rgba(255, 255, 255, 0.22);
+  font-weight: 600;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.05);
+}
+
+.hud-readout {
+  font-size: 0.82rem;
+  font-family: ui-monospace, monospace;
+  color: var(--color-cyan);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.015);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 0.35rem 0.95rem;
+  border-radius: 30px;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.hud-divider {
+  color: rgba(255, 255, 255, 0.08);
+}
+
+/* Large full viewport container for the canvas sphere */
+.orb-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+/* Bottom Floating Control Dock */
+.controls-floating-bar {
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 0.7rem 1.4rem;
+  border-radius: 40px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 
+              inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  margin-bottom: 2rem;
+  transition: border-color 0.3s ease;
+}
+
+.controls-floating-bar:hover {
+  border-color: rgba(0, 242, 254, 0.12);
+}
+
+/* Ultra-Sleek Glassmorphic Circular Buttons */
+.control-circle-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+  outline: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.04);
+}
+
+.control-circle-btn:hover {
+  color: var(--color-cyan);
+  background: rgba(0, 242, 254, 0.06);
+  border-color: rgba(0, 242, 254, 0.25);
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 0 18px rgba(0, 242, 254, 0.25);
+}
+
+.control-circle-btn.active {
+  background: rgba(0, 242, 254, 0.12);
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+  box-shadow: 0 0 22px rgba(0, 242, 254, 0.35);
+}
+
+/* Record Button override */
+.control-circle-btn.btn-record-accent {
+  width: 62px;
+  height: 62px;
+  border-color: rgba(239, 68, 68, 0.28);
+  color: rgba(239, 68, 68, 0.75);
+}
+
+.control-circle-btn.btn-record-accent:hover {
+  color: var(--color-danger);
+  background: rgba(239, 68, 68, 0.08);
+  border-color: var(--color-danger);
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.35);
+}
+
+.control-circle-btn.btn-record-accent.recording {
+  background: var(--color-danger);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.6);
+  transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.08s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Download Button override */
+.control-circle-btn.btn-download-accent {
+  color: rgba(59, 130, 246, 0.65);
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+.control-circle-btn.btn-download-accent:not(.disabled):hover {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+  border-color: #3b82f6;
+  box-shadow: 0 0 22px rgba(59, 130, 246, 0.35);
+}
+
+/* Disabled state */
+.control-circle-btn.disabled {
+  opacity: 0.16;
+  cursor: not-allowed;
+  pointer-events: none;
+  border-color: rgba(255, 255, 255, 0.04);
+}
